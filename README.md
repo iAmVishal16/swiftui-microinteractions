@@ -110,7 +110,7 @@ Then use in your agent:
 
 ```bash
 curl -o ~/.claude/commands/swiftui-microinteractions.md \
-  https://raw.githubusercontent.com/iAmVishal16/swiftui-microinteractions/main/SKILL.md
+  https://raw.githubusercontent.com/iAmVishal16/swiftui-microinteractions/v1.25.2/SKILL.md
 ```
 
 Skill is then available as `/swiftui-microinteractions` in any Claude Code session.
@@ -122,7 +122,7 @@ No CLI to learn: paste this into any agentic coding tool (Claude Code, Cursor, W
 ```
 Install the swiftui-microinteractions skill for yourself.
 
-1. Fetch https://raw.githubusercontent.com/iAmVishal16/swiftui-microinteractions/main/SKILL.md
+1. Fetch https://raw.githubusercontent.com/iAmVishal16/swiftui-microinteractions/v1.25.2/SKILL.md
    with curl (or your shell) so the file lands byte-exact — do not retype,
    summarize, or reformat it.
 2. Save it where you read your own instructions from:
@@ -152,7 +152,7 @@ a notification card you can rip apart by pulling both edges
 a capsule that morphs into a red circle toggle with rubber-band physics
 ```
 
-**Pin a version.** `main` always serves the newest rules; swap it for a release tag (e.g. `.../v1.24.0/SKILL.md`) when you want the install pinned to one version.
+**Pinned to a reviewed release.** The install URLs above point at the `v1.25.2` release tag, so you get exactly the file that was reviewed and tagged — never whatever is on `main` at the moment you install. To upgrade, swap the tag for a newer one from [Releases](https://github.com/iAmVishal16/swiftui-microinteractions/releases) after reading its CHANGELOG entry. Installing from `main` gives you unreleased changes; avoid it unless you've reviewed them.
 
 > **Why it works:** `SKILL.md` is the whole skill in one file — spring presets, haptic grammar, visual DNA, metaball recipes, code rules — and it already carries the `name` / `description` frontmatter Claude Code expects, so dropping it in place is the entire install.
 
