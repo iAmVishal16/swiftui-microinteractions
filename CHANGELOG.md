@@ -6,6 +6,10 @@ Format: `[version] — date — summary`
 
 ---
 
+## [1.25.2] — 2026-12-08
+
+Security-scan (Snyk) docs fixes, no change to the animation guidance. The **SourceKit `HapticFeedback`** rule no longer tells the agent to always ignore the diagnostic: it now has to confirm with a real build, fix target membership if the build fails, and say the diagnostic is unverified when it can't build. README install paths (**Option C** curl and **Option D** agent prompt) now fetch `SKILL.md` from the `v1.25.2` release tag instead of `main`, and the pin note explains upgrading tag-by-tag.
+
 ## [1.25.1] — 2026-10-22
 
 Trust-audit cleanup, no change to the animation guidance. The **Pro edition upsell** footer is removed from `SKILL.md`, so the agent is never told to promote a paid product (Pro stays in the README). **Step 2 — Xcode project registration** is now a plain description of the four `project.pbxproj` entries, replacing the embedded `find` command and Python script. A new **Scope & Safety** section says the skill writes only inside the current project, with no network access, package installs or shell scripts.

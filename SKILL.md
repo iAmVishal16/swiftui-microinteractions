@@ -18,7 +18,7 @@ Generate a complete, compilable SwiftUI animation file in the legendary-Animo st
 
 ## Scope & Safety
 - Writes only inside the user's current project: the new or edited `.swift` (or `.metal`) file and, when needed, that project's `project.pbxproj`. Nothing outside the working directory.
-- No network access, no package installs, no shell scripts. In Edit mode, only the named file changes.
+- No network access, no package installs, no shell scripts. The only command it may run is the project's own build (e.g. `xcodebuild … build`) to verify the result. In Edit mode, only the named file changes.
 
 ## Mode Detection
 - **Edit mode**: prompt contains "edit", "update", "add X to", "change", or a `.swift` filename → read file first, change only what's asked, overwrite file on disk
@@ -202,8 +202,11 @@ Apply the same gate (without rearm, since it only happens once) to the touch-dow
 
 **`TimelineView` haptics — trigger on a phase enum, never on the clock.** A `.animation`-schedule body re-runs ~60×/s, so `.sensoryFeedback(trigger:)` on a raw time value (or a test like `clock >= tLiftEnd`) fires on every frame after the boundary, not on the boundary. Reduce the clock to a small `Equatable` phase enum (`.flat / .lifting / .spinning / .settling`) and trigger on *that* — "the phase changed" happens exactly once per boundary. Derive the phase from the clock rather than from the tap's `Bool`: a tap tells you a morph *began*, only the clock tells you it finished, and the arrival is usually the beat most worth marking. Return `nil` from the closure for phases that shouldn't speak.
 
-**SourceKit `HapticFeedback` false positive — always ignore:**
-In files written to `Carousels/` or `Animations/`, SourceKit reports `Cannot find 'HapticFeedback' in scope`. This is **not a real error** — SourceKit analyzes the new file in isolation and doesn't see other module members. `HapticFeedback.swift` is registered in the Sources build phase; the real compiler resolves it correctly. Do not add `import UIKit`, do not re-declare the struct, do not alter the code.
+**SourceKit `HapticFeedback` diagnostic — confirm with a build, don't assume:**
+In files written to `Carousels/` or `Animations/`, SourceKit may report `Cannot find 'HapticFeedback' in scope`. This is usually an editor-only artifact — SourceKit analyzes the new file in isolation and doesn't see other module members, while the real compiler resolves `HapticFeedback.swift` from the Sources build phase. Don't treat the editor diagnostic alone as proof either way: run the project's build (e.g. `xcodebuild … build`) and check its output.
+- **Build succeeds** → the diagnostic was a false positive; leave the code as is (don't add `import UIKit` or re-declare the struct).
+- **Build fails with the same error** → it is real: check that `HapticFeedback.swift` exists and is a member of the app target, and fix the target membership rather than duplicating the type.
+- **You can't run a build** → say so in your reply and tell the user the diagnostic is unverified; never report the file as compiling.
 
 ---
 
@@ -1382,7 +1385,7 @@ A tour that dims the screen, punches out one real control, and points a tooltip 
 Stream these progress lines one by one:
 
 ```
-⚙️  swiftui-microinteractions v1.25.1
+⚙️  swiftui-microinteractions v1.25.2
 🖼️  Assets: <found: name1, name2… · or · none found, using placeholders>
 🎯  Archetype: <archetype name>
 ⚡  Physics: <spring preset and why — one phrase>
